@@ -1,0 +1,8 @@
+{
+  "schema": "./src/db/schema.js",
+  "out": "./drizzle",
+  "dialect": "mysql",
+  "dbCredentials": {
+    "url": "mysql://root:@127.0.0.1:3000/tache_2_db"
+  }
+}

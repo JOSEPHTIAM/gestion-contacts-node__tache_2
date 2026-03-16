@@ -1,0 +1,36 @@
+__ Pour initialiser le projet :
+npm init -y
+
+__ Pour installer les dependances d' Express.js :
+npm i express
+
+__ Pour installer le nodemon :
+npm i nodemon
+
+
+__ Pour relance la synchronisation des tables à la base de données :
+npx drizzle-kit push --config=./drizzle/config.json
+
+__ Pour lancer le serveur pour l'environnement express.js tout en forcant son fichier la lecture de son fichier de configuration :
+npm run dev
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

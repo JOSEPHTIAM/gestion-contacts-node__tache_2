@@ -1,0 +1,93 @@
+------------------ 1. Architecture Software
+Ces termes décrivent les principes fondamentaux pour structurer et faire fonctionner une application logicielle, en assurant la séparation des responsabilités, la sécurité et l'efficacité.
+
+ORM (Object-Relational Mapping) :
+Significatif : Permet d'abstraire la base de données pour travailler avec des objets JavaScript au lieu de requêtes SQL brutes.
+Rôle : Traduit les opérations CRUD (Create, Read, Update, Delete) en requêtes SQL automatiques, facilitant la maintenance et réduisant les erreurs. 
+Bibliothèque : Drizzle ORM dans ton projet pour interagir avec MySQL sans écrire de SQL manuel.
+
+Protocole JWT (JSON Web Token) :
+Significatif : Standard pour l'authentification stateless (sans session serveur), essentiel pour les APIs sécurisées.
+Rôle : Génère des tokens encodés contenant des claims (données utilisateur), vérifiés à chaque requête pour autoriser l'accès sans stocker d'état côté serveur. Exemple : Utilisé dans ton module d'authentification pour les tokens de connexion.
+
+Réquête Http :
+Significatif : Base de la communication client-serveur dans le web, permettant l'échange de données.
+Rôle : Définit les méthodes (GET, POST, etc.) et les headers pour envoyer/recevoir des données via des endpoints. Exemple : Tes routes Express gèrent les requêtes HTTP pour créer des contacts ou se connecter.
+
+MVC (Model-View-Controller) :
+Significatif : Pattern architectural classique pour séparer la logique métier, l'interface et le contrôle.
+Rôle : Organise le code en couches : Model (données/DB), View (interface, souvent absente dans les APIs), Controller (logique de traitement). Exemple : Tes contrôleurs gèrent la logique, tandis que les repositories accèdent aux données.
+
+Job :
+Significatif : Permet d'exécuter des tâches asynchrones ou planifiées sans bloquer l'API principale.
+Rôle : Gère les processus en arrière-plan, comme l'envoi d'emails ou le nettoyage de données. Exemple : Dans ton code, les jobs pourraient être utilisés pour des tâches comme la validation OTP ou les notifications.
+
+Role :
+Significatif : Contrôle l'accès basé sur les permissions utilisateur (ex. : admin vs. client).
+Rôle : Définit des niveaux d'autorisation pour sécuriser les routes. Exemple : Dans ton schéma DB, le champ "role" distingue les utilisateurs pour limiter l'accès aux fonctionnalités admin.
+
+
+
+------------------ 2. Architecture d'Authentification
+Ces termes forment le cycle de vie de l'authentification utilisateur, assurant la sécurité et la fluidité des sessions.
+
+Register :
+Significatif : Point d'entrée pour créer un compte utilisateur.
+Rôle : Valide et enregistre les données (email, mot de passe), génère un hash sécurisé. Exemple : Ta route /register crée un utilisateur avec validation Zod.
+
+Login :
+Significatif : Vérifie les identifiants pour accorder l'accès.
+Rôle : Compare le mot de passe hashé, génère un JWT si valide, et gère les tentatives échouées. Exemple : Ta route /login retourne un token pour les sessions.
+
+Forgot-password :
+Significatif : Récupération de compte en cas d'oubli.
+Rôle : Envoie un code OTP ou lien de reset à l'email. Exemple : Ta route /forgot envoie un email pour réinitialiser le mot de passe.
+
+Valide_OTP :
+Significatif : Vérifie un code temporaire pour sécuriser les resets.
+Rôle : Confirme l'OTP envoyé par email/SMS avant de permettre le changement de mot de passe. Exemple : Ta route /valide_otp valide le code avant la réinitialisation.
+
+Logout :
+Significatif : Termine proprement une session.
+Rôle : Invalide le token (côté client, souvent en le supprimant). Exemple : Ta route /logout pourrait blacklister le token pour plus de sécurité.
+
+Refresh token :
+Significatif : Prolonge les sessions sans relogin fréquent.
+Rôle : Génère un nouveau JWT à partir d'un token de longue durée, évitant les interruptions. Exemple : Non implémenté dans ton code actuel, mais utile pour les apps mobiles.
+
+Check-token :
+Significatif : Vérifie la validité des tokens à chaque requête.
+Rôle : Middleware qui décode et valide le JWT, extrait l'utilisateur. Exemple : Ton middleware checkToken protège les routes privées.
+
+
+
+------------------ 3. Architecture Pattern
+Ces termes décrivent la structure modulaire de ton code, favorisant la maintenabilité et la réutilisabilité.
+
+Route :
+Significatif : Définit les endpoints de l'API.
+Rôle : Mappe les URLs aux contrôleurs, applique des middlewares. Exemple : Tes fichiers routes.js définissent /api/auth/login.
+
+Controller :
+Significatif : Logique de traitement des requêtes.
+Rôle : Reçoit la requête, valide les données, appelle les services/repositories, retourne la réponse. Exemple : Tes controllers.js gèrent la création de contacts.
+
+Validation :
+Significatif : Assure l'intégrité des données entrantes.
+Rôle : Vérifie les types, formats et contraintes avant traitement. Exemple : Tes validations.js utilisent Zod pour valider emails et mots de passe.
+
+Service :
+Significatif : Contient la logique métier réutilisable.
+Rôle : Encapsule les opérations complexes (ex. : hachage, envoi d'emails). Exemple : Tes services.js gèrent l'authentification et les interactions DB.
+
+Utils :
+Significatif : Fonctions utilitaires transversales.
+Rôle : Fournit des helpers (ex. : gestion des tentatives de login, formatage). Exemple : Tes utils.js pourraient inclure des fonctions pour le rate limiting.
+
+Module :
+Significatif : Organise le code en unités indépendantes.
+Rôle : Groupe les fonctionnalités liées (ex. : auth, CRUD). Exemple : Tes dossiers module_authentification, module_contact regroupent routes, controllers, etc.
+
+Repository :
+Significatif : Abstraction de l'accès aux données.
+Rôle : Contient les requêtes DB, isolant la logique de persistance. Exemple : Tes repositorys.js exécutent les inserts/updates avec Drizzle.

@@ -1,0 +1,64 @@
+J'ai organisé par section (dependencies puis devDependencies) pour plus de clarté.
+
+Dependencies
+Bibliothèque : bcryptjs
+Nom du terme : bcryptjs
+Rôle du terme : Bibliothèque pour hacher les mots de passe de manière sécurisée, en utilisant l'algorithme bcrypt. Elle génère des hashes salés pour protéger les données sensibles comme les mots de passe utilisateur.
+Autres éléments bibliothèques qui font pareil et qui existent aussi : argon2 (plus moderne et résistant aux attaques GPU, mais plus lent) ; crypto (module natif de Node.js pour le hachage basique, mais moins spécialisé pour les mots de passe).
+
+Bibliothèque : dotenv
+Nom du terme : dotenv
+Rôle du terme : Charge les variables d'environnement depuis un fichier .env dans process.env, permettant de gérer des configurations sensibles (comme les clés API ou URLs de base de données) sans les hardcoder dans le code.
+Autres éléments bibliothèques qui font pareil et qui existent aussi : config (plus flexible pour gérer plusieurs environnements) ; env-var (avec validation automatique des types de variables).
+
+Bibliothèque : Drizzle ORM
+Nom du terme : drizzle-orm
+Rôle du terme : ORM (Object-Relational Mapping) léger pour interagir avec la base de données MySQL via des requêtes typées et des schémas définis. Il simplifie les opérations CRUD sans la lourdeur d'ORMs plus complexes.
+Autres éléments bibliothèques qui font pareil et qui existent aussi : Prisma (plus riche en fonctionnalités comme les migrations automatiques) ; Sequelize (plus traditionnel, avec support pour plusieurs bases de données) ; TypeORM (orienté objet avec décorateurs).
+
+Bibliothèque : Express.js
+Nom du terme : express
+Rôle du terme : Framework web minimaliste pour Node.js, utilisé pour créer des API RESTful. Il gère les routes, les middlewares, et les requêtes/réponses HTTP.
+Autres éléments bibliothèques qui font pareil et qui existent aussi : Fastify (plus rapide et léger, avec validation intégrée) ; Koa (plus moderne avec async/await natif) ; Hapi (plus structuré pour les grandes applications).
+
+Bibliothèque : jsonwebtoken
+Nom du terme : jsonwebtoken
+Rôle du terme : Génère et vérifie les JSON Web Tokens (JWT) pour l'authentification stateless. Utile pour créer des tokens sécurisés pour les sessions utilisateur.
+Autres éléments bibliothèques qui font pareil et qui existent aussi : jose (plus moderne et conforme aux standards récents) ; passport-jwt (extension de Passport.js pour l'authentification JWT).
+
+Bibliothèque : mysql2
+Nom du terme : mysql2
+Rôle du terme : Pilote (driver) pour se connecter à une base de données MySQL, permettant d'exécuter des requêtes SQL directement. C'est une version améliorée de mysql avec de meilleures performances.
+Autres éléments bibliothèques qui font pareil et qui existent aussi : mysql (version originale, moins performante) ; pg (pour PostgreSQL) ; sqlite3 (pour SQLite, plus léger pour les tests).
+
+Bibliothèque : swagger-jsdoc
+Nom du terme : swagger-jsdoc
+Rôle du terme : Génère automatiquement la documentation OpenAPI/Swagger à partir de commentaires JSDoc dans le code. Elle analyse les annotations pour créer une spec JSON/YAML.
+Autres éléments bibliothèques qui font pareil et qui existent aussi : apidoc (génère de la doc à partir de commentaires spécifiques) ; tsoa (pour TypeScript, avec génération automatique de routes et doc).
+
+Bibliothèque : swagger-ui-express
+Nom du terme : swagger-ui-express
+Rôle du terme : Intègre Swagger UI (interface web interactive) dans une app Express, permettant d'afficher et de tester la documentation API directement dans le navigateur.
+Autres éléments bibliothèques qui font pareil et qui existent aussi : redoc (interface alternative plus moderne pour afficher la doc OpenAPI) ; swagger-ui (version standalone sans Express).
+
+Bibliothèque : Zod
+Nom du terme : zod
+Rôle du terme : Bibliothèque de validation de schémas pour TypeScript/JavaScript. Elle définit des règles pour valider les données entrantes (types, formats, longueurs) et renvoie des erreurs claires.
+Autres éléments bibliothèques qui font pareil et qui existent aussi : Joi (plus traditionnel, avec plus d'options de validation) ; Yup (similaire à Zod, mais intégré à Formik pour les formulaires) ; express-validator (spécialisé pour Express avec middlewares).
+
+DevDependencies
+Bibliothèque : Drizzle Kit
+Nom du terme : drizzle-kit
+Rôle du terme : Outil CLI pour Drizzle ORM, utilisé pour pousser les schémas vers la base de données, générer des migrations, et introspecter la DB existante. C'est un outil de développement pour gérer le schéma.
+Autres éléments bibliothèques qui font pareil et qui existent aussi : Prisma CLI (plus complet avec migrations et studio visuel) ; TypeORM CLI (pour les migrations et génération de code).
+
+Bibliothèque : Nodemon
+Nom du terme : nodemon
+Rôle du terme : Outil de développement qui redémarre automatiquement le serveur Node.js lors de changements de fichiers, facilitant le développement en évitant les restarts manuels.
+Autres éléments bibliothèques qui font pareil et qui existent aussi : pm2 (plus avancé pour la production, avec clustering) ; forever (simple redémarrage automatique, mais moins populaire) ; ts-node-dev (spécialisé pour TypeScript).
+
+Ces dépendances forment une stack cohérente pour une API Node.js sécurisée et documentée. Si tu as besoin d'explications supplémentaires ou d'ajouts, dis-le !
+
+
+
+
